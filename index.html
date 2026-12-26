@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Herbal Oil business 2027 – Price Calculator</title>
+  <style>
+    :root {
+      --navy: #1b365d;
+      --border: #222222;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --inr-red: #c00000;
+      --gray-row: #e2e4e8;
+      --text: #1a1a1a;
+      --success: #0a7b3e;
+      --error: #b00020;
+      --green-profit: #0a7b3e;
+      --red-negative: #c00000;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 12px;
+      max-width: 480px;
+      margin: 0 auto;
+      padding-bottom: 40px;
+    }
+
+    h1.main-heading {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+
+    .input-card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      margin-bottom: 16px;
+      border: 1px solid #dce1e8;
+    }
+
+    .input-group {
+      margin-bottom: 10px;
+    }
+
+    .input-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #4a5568;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 16px;
+      font-weight: 600;
+      border: 1.5px solid #cbd5e0;
+      border-radius: 8px;
+      background: #fcfcfc;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--navy);
+      background: #fff;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* GREEN BUTTON */
+    .summary-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px 16px;
+      background-color: var(--green-profit);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(10, 123, 62, 0.35);
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .summary-btn:active {
+      transform: scale(0.98);
+    }
+
+    .summary-btn.active {
+      background-color: #064d27;
+    }
+
+    .summary-bar {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid #dce1e8;
+    }
+
+    .product-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+    }
+
+    .summary-item .lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: #555;
+      text-transform: uppercase;
+    }
+
+    .summary-item .val {
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 3px;
+      color: var(--text);
+    }
+
+    .summary-item .val span {
+      color: var(--inr-red);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .rate-status {
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .rate-status .ok {
+      color: var(--success);
+    }
+
+    .rate-status .err {
+      color: var(--error);
+    }
+
+    /* Hidden details wrapper */
+    #profitDetails {
+      display: none;
+    }
+
+    #profitDetails.show {
+      display: block;
+    }
+
+    .calc-box {
+      margin-bottom: 18px;
+      background: var(--card);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .calc-header {
+      background-color: var(--navy);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 12px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .calc-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1.5px solid var(--border);
+    }
+
+    .calc-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .calc-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .calc-table td {
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .calc-table td:first-child {
+      text-align: left;
+      color: #222;
+    }
+
+    .calc-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Summary table with 3 columns */
+    .summary-table td:first-child {
+      text-align: left;
+    }
+
+    .summary-table td:nth-child(2),
+    .summary-table td:nth-child(3) {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .summary-table th {
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: right;
+      background: #f0f4f8;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .summary-table th:first-child {
+      text-align: left;
+    }
+
+    .unit-tag {
+      color: var(--inr-red);
+      font-weight: 700;
+      font-size: 12px;
+      margin-left: 3px;
+    }
+
+    .profit-pct {
+      color: var(--green-profit);
+      font-weight: 800;
+    }
+
+    .profit-pct.negative {
+      color: var(--red-negative) !important;
+    }
+
+    .egp-row {
+      background-color: var(--gray-row);
+      border-top: 1.5px solid var(--border) !important;
+    }
+
+    .egp-row td {
+      font-weight: 800 !important;
+    }
+
+    .fixed-tag {
+      display: inline-block;
+      background: var(--green-profit);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 3px;
+      margin-left: 4px;
+      vertical-align: middle;
+      letter-spacing: 0.3px;
+    }
+
+    .note {
+      font-size: 11px;
+      color: #555;
+      padding: 6px 12px 8px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      line-height: 1.4;
+    }
+
+    /* PROFIT BLOCK */
+    .profit-card {
+      background: var(--card);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      border: 1.5px solid var(--green-profit);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .profit-header {
+      background-color: var(--green-profit);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 12px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .profit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      text-align: center;
+    }
+
+    .profit-col {
+      padding: 12px 8px;
+      border-right: 1px solid #cfe8d6;
+    }
+
+    .profit-col:last-child {
+      border-right: none;
+    }
+
+    .profit-col .p-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green-profit);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .profit-col .p-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--green-profit);
+    }
+
+    .profit-col .p-val.negative {
+      color: var(--red-negative) !important;
+    }
+
+    .profit-col .p-val span {
+      font-size: 11px;
+      font-weight: 700;
+      margin-left: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="main-heading">Herbal Oil business 2027</h1>
+
+  <!-- FIRST CARD: Editable Inputs + GET PROFIT SUMMARY BUTTON -->
+  <div class="input-card">
+    <div class="input-group">
+      <label for="productName">Product Name</label>
+      <input type="text" id="productName" value="Adivasi Neelambari 108 Herbal Oil - 1 Liter" />
+    </div>
+
+    <div class="row-2">
+      <div class="input-group">
+        <label for="unitRate">Unit Rate (INR)</label>
+        <input type="number" id="unitRate" value="906" step="0.01" min="0" inputmode="decimal" />
+      </div>
+      <div class="input-group">
+        <label for="transCharge">Trans. Charge (INR)</label>
+        <input type="number" id="transCharge" value="1500" step="0.01" min="0" inputmode="decimal" />
+      </div>
+    </div>
+
+    <!-- GREEN BUTTON -->
+    <button type="button" id="getProfitBtn" class="summary-btn">GET PROFIT SUMMARY</button>
+  </div>
+
+  <!-- Product Summary Bar (always visible) -->
+  <div class="summary-bar">
+    <div class="product-title" id="displayProductName">Adivasi Neelambari 108 Herbal Oil - 1 Liter</div>
+    <div class="summary-grid">
+      <div class="summary-item">
+        <div class="lbl">Unit Rate</div>
+        <div class="val" id="sumUnitRate">906.00 <span>INR</span></div>
+      </div>
+      <div class="summary-item">
+        <div class="lbl">Trans. Charge</div>
+        <div class="val" id="sumTransCharge">1,500.00 <span>INR</span></div>
+      </div>
+      <div class="summary-item">
+        <div class="lbl">Net Total</div>
+        <div class="val" id="sumNetTotal">2,406.00 <span>INR</span></div>
+      </div>
+    </div>
+    <div class="rate-status" id="rateStatus">Fetching live INR → EGP rate…</div>
+  </div>
+
+  <!-- HIDDEN DETAILS – shown only after button click -->
+  <div id="profitDetails">
+
+    <!-- PER LITTER -->
+    <div class="calc-box">
+      <div class="calc-header">PER LITTER</div>
+      <table class="calc-table">
+        <tr>
+          <td>NET MARGIN</td>
+          <td id="ltrNetMargin">2,406.00 <span class="unit-tag">INR</span></td>
+        </tr>
+        <tr>
+          <td>PROFIT %</td>
+          <td id="ltrProfitPct" class="profit-pct">93.41%</td>
+        </tr>
+        <tr>
+          <td>SELLING PRICE</td>
+          <td id="ltrSellingPrice">4,653.37 <span class="unit-tag">INR</span></td>
+        </tr>
+        <tr class="egp-row">
+          <td>SELLING PRICE IN EGYPT 1 LITRE</td>
+          <td id="ltrEgp1L">2,700.00 <span class="unit-tag">EGP</span></td>
+        </tr>
+        <tr class="egp-row">
+          <td>SELLING PRICE IN EGYPT 500 ml <span class="fixed-tag">FIXED</span></td>
+          <td id="ltrEgp500ml">1,350.00 <span class="unit-tag">EGP</span></td>
+        </tr>
+        <tr class="egp-row">
+          <td>SELLING PRICE IN EGYPT 250 ML</td>
+          <td id="ltrEgp250ml">675.00 <span class="unit-tag">EGP</span></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- PER 30 LITTER -->
+    <div class="calc-box">
+      <div class="calc-header">PER 30 LITTER</div>
+      <table class="calc-table">
+        <tr>
+          <td>NET MARGIN</td>
+          <td id="bulkNetMargin">72,180.00 <span class="unit-tag">INR</span></td>
+        </tr>
+        <tr>
+          <td>PROFIT %</td>
+          <td id="bulkProfitPct" class="profit-pct">93.41%</td>
+        </tr>
+        <tr>
+          <td>SELLING PRICE</td>
+          <td id="bulkSellingPrice">139,601.12 <span class="unit-tag">INR</span></td>
+        </tr>
+        <tr class="egp-row">
+          <td>SELLING PRICE IN EGYPT 1 LITRE (30 Bottles)</td>
+          <td id="bulkEgp1L">81,000.00 <span class="unit-tag">EGP</span></td>
+        </tr>
+        <tr class="egp-row">
+          <td>SELLING PRICE IN EGYPT 500 ml (30 Bottles) <span class="fixed-tag">FIXED</span></td>
+          <td id="bulkEgp500ml">40,500.00 <span class="unit-tag">EGP</span></td>
+        </tr>
+        <tr class="egp-row">
+          <td>SELLING PRICE IN EGYPT 250 ML (30 Bottles)</td>
+          <td id="bulkEgp250ml">20,250.00 <span class="unit-tag">EGP</span></td>
+        </tr>
+      </table>
+      <div class="note">
+        30 bottles of each size. 500 ml fixed price = 1,350 EGP each.
+      </div>
+    </div>
+
+    <!-- PROFIT – TWO COLUMNS -->
+    <div class="profit-card">
+      <div class="profit-header">PROFIT (BASED ON FIXED 500ml = 1,350 EGP)</div>
+      <div class="profit-grid">
+        <div class="profit-col">
+          <div class="p-lbl">PER LITRE</div>
+          <div class="p-val" id="profitLtr">2,247.37 <span>INR</span></div>
+        </div>
+        <div class="profit-col">
+          <div class="p-lbl">PER 30 LITTER</div>
+          <div class="p-val" id="profitBulk">67,421.10 <span>INR</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COST / SELL / PROFIT SUMMARY -->
+    <div class="calc-box">
+      <div class="calc-header">COST / SELL / PROFIT SUMMARY</div>
+      <table class="calc-table summary-table">
+        <thead>
+          <tr>
+            <th>ITEM</th>
+            <th>1 LITRE</th>
+            <th>30 LITTER</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>COST PRICE</td>
+            <td id="sumCost1L">2,406.00 <span class="unit-tag">INR</span></td>
+            <td id="sumCost30L">72,180.00 <span class="unit-tag">INR</span></td>
+          </tr>
+          <tr>
+            <td>SELL PRICE</td>
+            <td id="sumSell1L">2,700.00 <span class="unit-tag">EGP</span></td>
+            <td id="sumSell30L">81,000.00 <span class="unit-tag">EGP</span></td>
+          </tr>
+          <tr>
+            <td>PROFIT</td>
+            <td id="sumProfit1L" class="profit-pct">2,247.37 <span class="unit-tag">INR</span></td>
+            <td id="sumProfit30L" class="profit-pct">67,421.10 <span class="unit-tag">INR</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- /#profitDetails -->
+
+  <script>
+    const BULK_QTY = 30;
+
+    // Fixed Egypt selling price for 500 ml
+    const FIXED_500ML_EGP = 1350;
+
+    // Derived Egypt prices
+    const EGP_1L = FIXED_500ML_EGP * 2;        // 2700 EGP
+    const EGP_250ML = FIXED_500ML_EGP / 2;     // 675 EGP
+
+    // Fallback rate (used only if live API fails)
+    const FALLBACK_INR_TO_EGP = 0.5802244389;
+
+    let liveRate = FALLBACK_INR_TO_EGP;
+
+    const unitRateEl = document.getElementById('unitRate');
+    const transChargeEl = document.getElementById('transCharge');
+    const productNameEl = document.getElementById('productName');
+    const rateStatusEl = document.getElementById('rateStatus');
+
+    const getProfitBtn = document.getElementById('getProfitBtn');
+    const profitDetails = document.getElementById('profitDetails');
+
+    function fmt(num) {
+      return Number(num || 0).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    // ── Toggle details on button click ────────────────────────────────
+    getProfitBtn.addEventListener('click', () => {
+      const isShown = profitDetails.classList.toggle('show');
+      if (isShown) {
+        getProfitBtn.textContent = 'HIDE PROFIT SUMMARY';
+        getProfitBtn.classList.add('active');
+        // Scroll into view smoothly
+        profitDetails.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        getProfitBtn.textContent = 'GET PROFIT SUMMARY';
+        getProfitBtn.classList.remove('active');
+      }
+    });
+
+    // ── Fetch live INR → EGP exchange rate ────────────────────────────
+    async function fetchLiveRate() {
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/INR');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        const egp = data?.rates?.EGP;
+        if (!egp || typeof egp !== 'number') {
+          throw new Error('EGP rate not found');
+        }
+
+        liveRate = egp;
+        const updateDate = data.time_last_update_utc || 'today';
+        rateStatusEl.innerHTML = `<span class="ok">✔ Live rate:</span> 1 INR = ${egp.toFixed(6)} EGP <span style="color:#666;font-weight:400;">(updated ${updateDate})</span>`;
+      } catch (err) {
+        console.error('Live rate fetch failed:', err);
+        liveRate = FALLBACK_INR_TO_EGP;
+        rateStatusEl.innerHTML = `<span class="err">⚠ Using fallback rate:</span> 1 INR = ${FALLBACK_INR_TO_EGP.toFixed(6)} EGP`;
+      }
+
+      calculate();
+    }
+
+    // ── Toggle negative styling ───────────────────────────────────────
+    function applyNegativeStyle(el, isNegative) {
+      if (isNegative) {
+        el.classList.add('negative');
+      } else {
+        el.classList.remove('negative');
+      }
+    }
+
+    // ── Main calculation ───────────────────────────────────────────────
+    function calculate() {
+      const unitRate = parseFloat(unitRateEl.value) || 0;
+      const transCharge = parseFloat(transChargeEl.value) || 0;
+
+      document.getElementById('displayProductName').textContent =
+        productNameEl.value.trim() || 'Product';
+
+      // Base cost (1 Litre)
+      const netTotal = unitRate + transCharge;
+
+      // Summary bar
+      document.getElementById('sumUnitRate').innerHTML = `${fmt(unitRate)} <span>INR</span>`;
+      document.getElementById('sumTransCharge').innerHTML = `${fmt(transCharge)} <span>INR</span>`;
+      document.getElementById('sumNetTotal').innerHTML = `${fmt(netTotal)} <span>INR</span>`;
+
+      // ── PER LITTER ──────────────────────────────────────────────
+      const ltrNetMargin = netTotal;
+
+      // Revenue in INR based on fixed 1L Egypt price (2700 EGP)
+      const ltrSellingPriceINR = EGP_1L / liveRate;
+      const ltrProfitINR = ltrSellingPriceINR - ltrNetMargin;
+      const profitPct = ltrNetMargin > 0 ? (ltrProfitINR / ltrNetMargin) * 100 : 0;
+
+      document.getElementById('ltrNetMargin').innerHTML = `${fmt(ltrNetMargin)} <span class="unit-tag">INR</span>`;
+      document.getElementById('ltrProfitPct').textContent = `${profitPct.toFixed(2)}%`;
+      document.getElementById('ltrSellingPrice').innerHTML = `${fmt(ltrSellingPriceINR)} <span class="unit-tag">INR</span>`;
+
+      document.getElementById('ltrEgp1L').innerHTML = `${fmt(EGP_1L)} <span class="unit-tag">EGP</span>`;
+      document.getElementById('ltrEgp500ml').innerHTML = `${fmt(FIXED_500ML_EGP)} <span class="unit-tag">EGP</span>`;
+      document.getElementById('ltrEgp250ml').innerHTML = `${fmt(EGP_250ML)} <span class="unit-tag">EGP</span>`;
+
+      // ── PER 30 LITTER ───────────────────────────────────────────
+      const bulkNetMargin = netTotal * BULK_QTY;
+      const bulkSellingPriceINR = ltrSellingPriceINR * BULK_QTY;
+
+      document.getElementById('bulkNetMargin').innerHTML = `${fmt(bulkNetMargin)} <span class="unit-tag">INR</span>`;
+      document.getElementById('bulkProfitPct').textContent = `${profitPct.toFixed(2)}%`;
+      document.getElementById('bulkSellingPrice').innerHTML = `${fmt(bulkSellingPriceINR)} <span class="unit-tag">INR</span>`;
+
+      const bulkEgp1L = EGP_1L * BULK_QTY;              // 30 × 2700 = 81,000
+      const bulkEgp500ml = FIXED_500ML_EGP * BULK_QTY;  // 30 × 1350 = 40,500
+      const bulkEgp250ml = EGP_250ML * BULK_QTY;        // 30 × 675  = 20,250
+
+      document.getElementById('bulkEgp1L').innerHTML = `${fmt(bulkEgp1L)} <span class="unit-tag">EGP</span>`;
+      document.getElementById('bulkEgp500ml').innerHTML = `${fmt(bulkEgp500ml)} <span class="unit-tag">EGP</span>`;
+      document.getElementById('bulkEgp250ml').innerHTML = `${fmt(bulkEgp250ml)} <span class="unit-tag">EGP</span>`;
+
+      // ── PROFIT BLOCK ─────────────────────────────────────────────
+      const profit30L = ltrProfitINR * BULK_QTY;
+
+      document.getElementById('profitLtr').innerHTML = `${fmt(ltrProfitINR)} <span>INR</span>`;
+      document.getElementById('profitBulk').innerHTML = `${fmt(profit30L)} <span>INR</span>`;
+
+      // ── SUMMARY TABLE ────────────────────────────────────────────
+      document.getElementById('sumCost1L').innerHTML = `${fmt(netTotal)} <span class="unit-tag">INR</span>`;
+      document.getElementById('sumCost30L').innerHTML = `${fmt(netTotal * BULK_QTY)} <span class="unit-tag">INR</span>`;
+
+      document.getElementById('sumSell1L').innerHTML = `${fmt(EGP_1L)} <span class="unit-tag">EGP</span>`;
+      document.getElementById('sumSell30L').innerHTML = `${fmt(EGP_1L * BULK_QTY)} <span class="unit-tag">EGP</span>`;
+
+      document.getElementById('sumProfit1L').innerHTML = `${fmt(ltrProfitINR)} <span class="unit-tag">INR</span>`;
+      document.getElementById('sumProfit30L').innerHTML = `${fmt(profit30L)} <span class="unit-tag">INR</span>`;
+
+      // ── NEGATIVE STYLING (RED) ───────────────────────────────────
+      const isNegative = ltrProfitINR < 0;
+
+      applyNegativeStyle(document.getElementById('ltrProfitPct'), isNegative);
+      applyNegativeStyle(document.getElementById('bulkProfitPct'), isNegative);
+      applyNegativeStyle(document.getElementById('profitLtr'), isNegative);
+      applyNegativeStyle(document.getElementById('profitBulk'), isNegative);
+      applyNegativeStyle(document.getElementById('sumProfit1L'), isNegative);
+      applyNegativeStyle(document.getElementById('sumProfit30L'), isNegative);
+    }
+
+    // Live recalculation on input change
+    [unitRateEl, transChargeEl, productNameEl].forEach(el => {
+      el.addEventListener('input', calculate);
+    });
+
+    // Initial run + live fetch
+    calculate();
+    fetchLiveRate();
+  </script>
+</body>
+</html>
